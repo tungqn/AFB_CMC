@@ -1,7 +1,6 @@
-# AFB-Net v2 — normative anomaly modelling of facial and gaze behaviour for ASD screening
+# AFB — an open baseline pipeline and reproducible benchmark for ASD screening from facial, head and gaze behaviour
 
-Code for the revised manuscript *"AFB-Net: Normative Anomaly Modelling of Facial, Head and Gaze
-Behaviour Dynamics for Autism Screening on Public Data"*.
+Code for the revised manuscript *"How Far Do Temporal Facial, Head and Gaze Behaviour Descriptors Go in Autism Screening? A Reproducible Benchmark on Two Public Datasets"*. AFB (Atypical Facial Behaviour) was earlier called "AFB-Net"; it is not a neural network, and result files still label it "AFB-Net v2".
 
 Every number reported in the manuscript is produced by the scripts in this repository on the two
 public datasets below. Nothing is hand-entered.
@@ -50,7 +49,7 @@ predictions, paired tests).
 
 ## Main results (pooled out-of-fold AUC, 95% bootstrap CI)
 
-| Task | AFB-Net v2 (fusion) | Descriptors only | Anomaly only | Reference |
+| Task | AFB (fusion) | Descriptors only | Anomaly only | Reference |
 |---|---|---|---|---|
 | Eye-tracking, 57 children | 0.886 [0.799, 0.961] | 0.894 [0.808, 0.963] | 0.747 [0.603, 0.872] | age+sex 0.636 |
 | ASD-FEAT A, diagnosis at 18–36 mo (300 child-visits) | 0.617 [0.535, 0.691] | 0.622 [0.540, 0.697] | 0.550 [0.455, 0.644] | expert codes 0.764 |
