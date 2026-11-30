@@ -1,0 +1,8 @@
+numpy
+pandas
+scipy
+scikit-learn==1.9.1
+numba
+pyarrow
+joblib
+matplotlib
