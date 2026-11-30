@@ -33,7 +33,7 @@ Only `parquet_files.tar.gz` (5.6 GB) and `metadata.tar.gz` are needed from ASD-F
 ## Reproduce
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt   # pinned versions, Python 3.13
 # Cilia et al.
 python scripts/extract_cilia.py --root "/path/Eye-Tracking Dataset" --out data/cilia_windows_v2.pkl
 python scripts/run_experiments.py --dataset cilia --cache data/cilia_windows_v2.pkl --repeats 10
@@ -47,8 +47,25 @@ python scripts/run_experiments.py --dataset asdfeat_taskB --cache data/asdfeat_t
 AFB_SOCIAL=1 python scripts/extract_asdfeat.py --root /path/asdfeat --out data_social
 python scripts/run_experiments.py --dataset asdfeat_taskA_social --cache data_social/asdfeat_taskA.pkl --repeats 5 \
     --only "AFB (fusion),AFB (social),Abl: Raw+Delta+MSE"
-python scripts/make_figures.py
+python scripts/make_figures.py          # figures at 600 dpi (CMC requirement) and figures/table_*.csv
+
+# Analyses added in the CMC revision (outputs in results/reviewer/)
+python scripts/cilia_quality.py --root "/path/Eye-Tracking Dataset"   # per-recording data-quality covariates
+python scripts/reviewer_analyses.py cilia      # sex/age/data-quality references, AFB+covariates, boys only, MLP
+python scripts/reviewer_analyses.py asdfeat    # participant flow, tracking-quality reference, MLP
+python scripts/reviewer_analyses.py cluster    # Task A child-level bootstrap CIs and paired tests
+python scripts/reviewer_analyses.py fixedspec  # sensitivity at specificity 0.80 (threshold from inner CV)
+python scripts/reviewer_analyses.py calib      # PR-AUC, Brier score, calibration slope
+python scripts/reviewer_analyses.py perm       # label-permutation test (whole pipeline rerun)
+python scripts/reviewer_analyses.py protocol   # step-by-step reproduction of the dataset paper's protocol
+python scripts/explain.py data/cilia_windows_v2.pkl cilia            # standardised coefficients
+python scripts/explain.py data/asdfeat_taskA.pkl asdfeat_taskA
+python scripts/deviation_profile.py            # per-child share of deviating windows
+# Manuscript text (Markdown, citations numbered in order of first use, Vancouver style)
+python paper/assemble.py   # drafting sources; the submitted text is the edited manuscript
 ```
+
+Long jobs (`perm`, `fixedspec`) run fastest with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1`.
 
 Results are written to `results/<dataset>/` (`summary.csv`, per-fold metrics, out-of-fold
 predictions, paired tests).
@@ -58,8 +75,11 @@ predictions, paired tests).
 | Task | AFB (fusion) | Descriptors only | Anomaly only | Reference |
 |---|---|---|---|---|
 | Eye-tracking, 57 children | 0.886 [0.799, 0.961] | 0.894 [0.808, 0.963] | 0.747 [0.603, 0.872] | age+sex 0.636 |
-| ASD-FEAT A, diagnosis at 18–36 mo (300 child-visits) | 0.617 [0.535, 0.691] | 0.622 [0.540, 0.697] | 0.550 [0.455, 0.644] | expert codes 0.764 |
+| ASD-FEAT A, diagnosis at 18–36 mo (300 child-visits, 120 children) | 0.617 [0.521, 0.705]† | 0.622 [0.526, 0.709]† | 0.550 [0.465, 0.636]† | expert codes 0.764 |
 | ASD-FEAT B, 36-mo outcome from 12 mo (227 children) | 0.443 [0.331, 0.557] | 0.437 [0.327, 0.552] | 0.486 [0.380, 0.592] | expert codes 0.559 |
+
+† Task A CIs resample children (cluster bootstrap, `results/reviewer/asdfeat_taskA_cluster_ci.csv`).
+Eye-tracking caveat: data quality alone reaches 0.758 and sex alone 0.709; AFB exceeds data quality by +0.128 (P = 0.006).
 
 Full tables: `figures/table_*.csv`; paired tests: `results/*/paired_tests.csv`.
 The exploratory social-gaze channel is enabled with `AFB_SOCIAL=1` when running `extract_asdfeat.py`.

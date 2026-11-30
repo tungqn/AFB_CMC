@@ -1,0 +1,4 @@
+Model,n_children,n_pos,AUC_latest_visit
+AFB (fusion),120,23,0.6037651277454056
+Ref: expert-coded behaviours (G),120,23,0.7104437471985657
+Ref: age + sex only,120,23,0.5132227700582698

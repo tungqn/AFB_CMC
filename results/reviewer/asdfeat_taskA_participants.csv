@@ -1,0 +1,16 @@
+,0
+task,A
+units,300
+units_pos,45
+children,120
+children_ever_pos,23
+boys_pos,15
+boys_neg,43
+mean_visits_per_child,2.5
+children_with_label_change,9
+units_18,105
+pos_18,12
+units_24,92
+pos_24,13
+units_36,103
+pos_36,20

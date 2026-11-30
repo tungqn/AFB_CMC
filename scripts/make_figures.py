@@ -41,7 +41,7 @@ def roc_plot(ds, names, title, fn):
     ax.set_title(title, fontsize=9)
     ax.legend(fontsize=6.5, loc="lower right")
     fig.tight_layout()
-    fig.savefig(os.path.join(OUT, fn))
+    fig.savefig(os.path.join(OUT, fn), dpi=600)  # CMC: >=500 dpi
     plt.close(fig)
 
 
