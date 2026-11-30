@@ -1,4 +1,4 @@
-"""Window-level behavioural descriptors used by AFB-Net v2.
+"""Window-level behavioural descriptors used by AFB.
 
 Each recording is a multichannel time series X (T x C) at a common sampling rate.
 It is cut into overlapping windows; for every window and channel we compute three

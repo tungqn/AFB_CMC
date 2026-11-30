@@ -67,9 +67,9 @@ if __name__ == "__main__":
         table(ds)
         S = pd.read_csv(os.path.join(RES, ds, "summary.csv"))
         names = list(S.Model)
-        roc_plot(ds, [n for n in names if n.startswith("AFB-Net")], f"{ds}: modalities", f"roc_{ds}_modalities.png")
-        roc_plot(ds, [n for n in names if n.startswith("Abl") or n == "AFB-Net v2 (fusion)"],
+        roc_plot(ds, [n for n in names if n.startswith("AFB")], f"{ds}: modalities", f"roc_{ds}_modalities.png")
+        roc_plot(ds, [n for n in names if n.startswith("Abl") or n == "AFB (fusion)"],
                  f"{ds}: ablation", f"roc_{ds}_ablation.png")
-        roc_plot(ds, [n for n in names if n.startswith(("Baseline", "Ref")) or n == "AFB-Net v2 (fusion)"],
+        roc_plot(ds, [n for n in names if n.startswith(("Baseline", "Ref")) or n == "AFB (fusion)"],
                  f"{ds}: baselines", f"roc_{ds}_baselines.png")
     print(sorted(glob.glob(os.path.join(OUT, "*"))))

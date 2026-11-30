@@ -1,4 +1,4 @@
-"""AFB-Net v2: normative (TD-referenced) anomaly modelling of behavioural time series.
+"""AFB: normative (TD-referenced) anomaly modelling of behavioural time series.
 
 Pipeline for one train/test split
 ---------------------------------
@@ -44,7 +44,7 @@ class Config:
     inner_folds: int = 4
     Cs: tuple = (1e-3, 3e-3, 1e-2, 3e-2, 1e-1, 3e-1, 1.0)
     seed: int = 0
-    name: str = "AFB-Net v2"
+    name: str = "AFB"
 
 
 def _col_mask(colmeta, cfg: Config, modality=None):

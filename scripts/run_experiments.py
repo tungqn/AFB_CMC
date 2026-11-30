@@ -1,4 +1,4 @@
-"""Run all AFB-Net v2 experiments on one dataset.
+"""Run all AFB experiments on one dataset.
 
     python scripts/run_experiments.py --dataset cilia   --cache data/cilia_windows.pkl
     python scripts/run_experiments.py --dataset asdfeat --cache data/asdfeat_windows.pkl
@@ -33,9 +33,9 @@ ALL = ("raw", "delta", "mse")
 def configs(modalities, has_strata=False):
     c = []
     # ---- main model and fusion / modality study
-    c.append(Config(name="AFB-Net v2 (fusion)"))
+    c.append(Config(name="AFB (fusion)"))
     for m in modalities:
-        c.append(Config(name=f"AFB-Net v2 ({m})", modalities=(m,)))
+        c.append(Config(name=f"AFB ({m})", modalities=(m,)))
     # ---- ablation
     c.append(Config(name="Abl: Raw", families=("raw",), anomaly=False))
     c.append(Config(name="Abl: Raw+Delta", families=("raw", "delta"), anomaly=False))
@@ -110,7 +110,7 @@ def main():
     S = pd.DataFrame(summary)
     S.to_csv(os.path.join(out, "summary.csv"), index=False)
 
-    ref = "AFB-Net v2 (fusion)"
+    ref = "AFB (fusion)"
     tests = []
     if ref in oofs:
         for name, o in oofs.items():

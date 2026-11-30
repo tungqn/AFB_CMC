@@ -1,6 +1,6 @@
-# AFB — an open baseline pipeline and reproducible benchmark for ASD screening from facial, head and gaze behaviour
+# AFB (Atypical Facial Behaviour) — an open baseline pipeline and reproducible benchmark for ASD screening from facial, head and gaze behaviour
 
-Code for the revised manuscript *"How Far Do Temporal Facial, Head and Gaze Behaviour Descriptors Go in Autism Screening? A Reproducible Benchmark on Two Public Datasets"*. AFB (Atypical Facial Behaviour) was earlier called "AFB-Net"; it is not a neural network, and result files still label it "AFB-Net v2".
+Code for the revised manuscript *"How Far Do Temporal Facial, Head and Gaze Behaviour Descriptors Go in Autism Screening? A Reproducible Benchmark on Two Public Datasets"*. AFB (Atypical Facial Behaviour) was earlier called "AFB-Net"; it is a feature-and-linear-model pipeline, not a neural network.
 
 Every number reported in the manuscript is produced by the scripts in this repository on the two
 public datasets below. Nothing is hand-entered.
@@ -37,10 +37,16 @@ pip install -r requirements.txt
 # Cilia et al.
 python scripts/extract_cilia.py --root "/path/Eye-Tracking Dataset" --out data/cilia_windows_v2.pkl
 python scripts/run_experiments.py --dataset cilia --cache data/cilia_windows_v2.pkl --repeats 10
+# (the paper's age/sex and experiment-identity checks are part of this run; they were
+#  originally run separately into results/cilia_refs)
 # ASD-FEAT
 python scripts/extract_asdfeat.py --root /path/asdfeat --out data
 python scripts/run_experiments.py --dataset asdfeat_taskA --cache data/asdfeat_taskA.pkl --repeats 5
 python scripts/run_experiments.py --dataset asdfeat_taskB --cache data/asdfeat_taskB.pkl --repeats 5
+# exploratory social-gaze channel (Section 6.5)
+AFB_SOCIAL=1 python scripts/extract_asdfeat.py --root /path/asdfeat --out data_social
+python scripts/run_experiments.py --dataset asdfeat_taskA_social --cache data_social/asdfeat_taskA.pkl --repeats 5 \
+    --only "AFB (fusion),AFB (social),Abl: Raw+Delta+MSE"
 python scripts/make_figures.py
 ```
 
