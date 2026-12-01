@@ -1,0 +1,11 @@
+Feature,Mean coefficient,Top-10 share,Sign consistency
+gy.sampen_s1 (window SD),0.482 ± 0.451,0.84,1.00
+blink.absdiff_q90 (window SD),0.429 ± 0.426,0.64,1.00
+fix.std (window SD),−0.407 ± 0.440,0.44,1.00
+blink.mean (window SD),0.356 ± 0.261,0.88,1.00
+anomaly[gaze].T2_exceed,0.335 ± 0.342,0.48,1.00
+fix.mean (window SD),0.318 ± 0.388,0.24,1.00
+gy.absdiff_mean (window mean),0.309 ± 0.336,0.32,1.00
+sac.mean (window SD),−0.306 ± 0.356,0.36,1.00
+fix.sampen_s3 (window mean),−0.305 ± 0.376,0.24,1.00
+sac.q75 (window mean),−0.299 ± 0.308,0.28,1.00

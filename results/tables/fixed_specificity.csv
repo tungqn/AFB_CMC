@@ -1,0 +1,8 @@
+dataset,Model,Sens,Sens_sd,Spec,Spec_sd,BalAcc
+cilia,AFB (fusion),0.76,0.211,0.8,0.144,0.78
+cilia,Abl: Raw,0.856,0.13,0.813,0.121,0.835
+cilia,Ref: sex only,0.823,0.223,0.587,0.205,0.705
+cilia,Ref: data quality only,0.655,0.214,0.813,0.147,0.734
+asdfeat_taskA,AFB (fusion),0.345,0.169,0.772,0.088,0.558
+asdfeat_taskA,Abl: Raw+Delta+MSE,0.349,0.169,0.781,0.083,0.565
+asdfeat_taskA,Ref: expert-coded behaviours (G),0.556,0.149,0.8,0.064,0.678

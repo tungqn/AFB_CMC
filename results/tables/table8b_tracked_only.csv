@@ -1,0 +1,13 @@
+Model,Children,Fold-averaged AUC [95% CI],Pooled AUC
+AFB (fusion),57,"0.878 [0.795, 0.945]",0.886
+"AFB (fusion), tracked samples only",57,"0.892 [0.817, 0.954]",0.886
+"AFB (events), tracked samples only",57,"0.901 [0.829, 0.961]",0.905
+"AFB (gaze), tracked samples only",57,"0.731 [0.612, 0.842]",0.738
+"Raw statistics, tracked samples only",57,"0.923 [0.855, 0.976]",0.917
+"Descriptor branch, tracked samples only",57,"0.900 [0.824, 0.961]",0.901
+Data quality only,57,"0.769 [0.653, 0.878]",0.758
+Sex rule (boys scored 1),57,"0.710 [0.613, 0.806]",0.709
+"AFB (fusion), boys",36,"0.852 [0.731, 0.954]",0.866
+"AFB (fusion), boys, tracked samples only",36,"0.844 [0.719, 0.956]",0.849
+"Raw statistics, boys, tracked samples only",36,"0.912 [0.806, 1.000]",0.900
+"Data quality only, boys",36,"0.693 [0.522, 0.853]",0.689

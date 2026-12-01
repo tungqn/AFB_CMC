@@ -334,6 +334,33 @@ def do_calib():
     print(T.to_string())
 
 
+# --------------------------------------------------------------------------- tracked samples only (N3)
+def do_tracked(R=10):
+    """Eye-tracking models with tracking loss removed from every input: lost samples dropped
+    before binning, event shares among tracked samples, no `lost` channel
+    (cache built with AFB_TRACKED_ONLY=1 scripts/extract_cilia.py)."""
+    D = load("data/cilia_windows_tracked.pkl")
+    cov = np.asarray(D["covars"], float)
+    rows, oofs = [], {}
+    cfgs = [Config(name="AFB (fusion)"),
+            Config(name="AFB (events)", modalities=("events",)),
+            Config(name="AFB (gaze)", modalities=("gaze",)),
+            Config(name="Abl: Raw", families=("raw",), anomaly=False),
+            Config(name="Abl: Raw+Delta+MSE", anomaly=False)]
+    for cfg in cfgs:
+        r, o = run(D, cfg, R, tag="[tracked] ")
+        rows.append(r)
+        oofs[cfg.name] = o
+    boys = cov[:, 1] == 1
+    Db = subset(D, boys)
+    for cfg in (Config(name="AFB (fusion), boys"),
+                Config(name="Abl: Raw, boys", families=("raw",), anomaly=False)):
+        r, o = run(Db, cfg, R, tag="[tracked boys] ")
+        rows.append(r)
+        oofs[cfg.name] = o
+    save(rows, oofs, "cilia_tracked")
+
+
 # --------------------------------------------------------------------------- permutation
 def _perm_labels(D, seed):
     """Permute diagnoses between children; a child's visit-level label pattern moves with it."""
@@ -361,21 +388,33 @@ def _perm_auc(path, y_override):
 
 def do_perm(n_perm=200):
     """Label-permutation test of the full pipeline (1 repeat of 5-fold CV per permutation),
-    run in parallel with single-threaded BLAS."""
+    run in parallel with single-threaded BLAS. Diagnoses are permuted between children: each
+    child receives another child's whole label pattern, so the 9 Task A children whose
+    diagnosis changes between visits keep a within-child pattern under the null.
+    Usage: perm [cilia|asdfeat_taskA] [n_perm] [n_jobs]  (default: both, 200 each)."""
     from joblib import Parallel, delayed
+    only = sys.argv[2] if len(sys.argv) > 2 else None
+    n_perm = int(sys.argv[3]) if len(sys.argv) > 3 else n_perm
+    n_jobs = int(sys.argv[4]) if len(sys.argv) > 4 else -1
     rows = []
     for ds, path, n in (("cilia", "data/cilia_windows_v2.pkl", n_perm),
-                        ("asdfeat_taskA", "data/asdfeat_taskA.pkl", max(n_perm // 4, 20))):
+                        ("asdfeat_taskA", "data/asdfeat_taskA.pkl", n_perm)):
+        if only is not None and ds != only:
+            continue
         D = load(path)
         obs = _perm_auc(path, None)
         ys = [_perm_labels(D, 7000 + i) for i in range(n)]
-        null = np.asarray(Parallel(n_jobs=-1, verbose=0)(delayed(_perm_auc)(path, yp) for yp in ys))
+        null = np.asarray(Parallel(n_jobs=n_jobs, verbose=0)(delayed(_perm_auc)(path, yp) for yp in ys))
         p = (1 + (null >= obs).sum()) / (1 + len(null))
         rows.append(dict(dataset=ds, observed_AUC_1rep=obs, n_perm=len(null), null_mean=null.mean(),
                          null_q95=np.quantile(null, 0.95), null_max=null.max(), p_perm=p))
         np.save(os.path.join(OUT, f"perm_null_{ds}.npy"), null)
         print(rows[-1], flush=True)
-    pd.DataFrame(rows).to_csv(os.path.join(OUT, "permutation.csv"), index=False)
+    fn = os.path.join(OUT, "permutation.csv")
+    if only is not None and os.path.exists(fn):
+        old = pd.read_csv(fn)
+        rows = old[old.dataset != only].to_dict("records") + rows
+    pd.DataFrame(rows).to_csv(fn, index=False)
 
 
 # --------------------------------------------------------------------------- original-protocol reproduction
@@ -447,4 +486,4 @@ def do_protocol():
 
 if __name__ == "__main__":
     {"cilia": do_cilia, "asdfeat": do_asdfeat, "cluster": do_cluster, "fixedspec": do_fixedspec, "calib": do_calib,
-     "perm": do_perm, "protocol": do_protocol}[sys.argv[1]]()
+     "perm": do_perm, "protocol": do_protocol, "tracked": do_tracked}[sys.argv[1]]()

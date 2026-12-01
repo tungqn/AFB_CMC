@@ -61,6 +61,15 @@ python scripts/reviewer_analyses.py protocol   # step-by-step reproduction of th
 python scripts/explain.py data/cilia_windows_v2.pkl cilia            # standardised coefficients
 python scripts/explain.py data/asdfeat_taskA.pkl asdfeat_taskA
 python scripts/deviation_profile.py            # per-child share of deviating windows
+# Eye-tracking with tracking loss removed from every input (lost samples dropped, no `lost` channel)
+AFB_TRACKED_ONLY=1 python scripts/extract_cilia.py --root "/path/Eye-Tracking Dataset" --out data/cilia_windows_tracked.pkl
+python scripts/reviewer_analyses.py tracked
+python scripts/reviewer_analyses.py perm asdfeat_taskA 200   # 200 label permutations for Task A
+# Primary comparisons (Table 8): fold-averaged AUC, paired child-level cluster bootstrap
+python scripts/primary_comparisons.py
+# Every manuscript table, regenerated from the result files
+python scripts/make_tables.py                  # results/tables/*.csv and results/tables/tables.md
+python scripts/check_numbers.py manuscript.txt # lists 3-decimal numbers not found in results/
 # Manuscript text (Markdown, citations numbered in order of first use, Vancouver style)
 python paper/assemble.py   # drafting sources; the submitted text is the edited manuscript
 ```
@@ -79,7 +88,10 @@ predictions, paired tests).
 | ASD-FEAT B, 36-mo outcome from 12 mo (227 children) | 0.443 [0.331, 0.557] | 0.437 [0.327, 0.552] | 0.486 [0.380, 0.592] | expert codes 0.559 |
 
 † Task A CIs resample children (cluster bootstrap, `results/reviewer/asdfeat_taskA_cluster_ci.csv`).
-Eye-tracking caveat: data quality alone reaches 0.758 and sex alone 0.709; AFB exceeds data quality by +0.128 (P = 0.006).
+Eye-tracking checks (fold-averaged AUC, paired child-level bootstrap, `results/reviewer/primary_comparisons.csv`):
+AFB 0.878 vs age + sex 0.667 (P = 0.005), vs data quality 0.769 (P = 0.006), vs the sex rule 0.710 (P = 0.011,
+misses the corrected level 0.01). With tracking loss removed from every input AFB is unchanged (pooled 0.886);
+boys only 0.866 (all samples) and 0.849 (tracked samples only).
 
 Full tables: `figures/table_*.csv`; paired tests: `results/*/paired_tests.csv`.
 The exploratory social-gaze channel is enabled with `AFB_SOCIAL=1` when running `extract_asdfeat.py`.

@@ -1,0 +1,9 @@
+Step,AUC (mean ± SD over repeats),Units,ASD units
+"P0 ours: visits 18-36 with usable video, child-visit unit, 5-fold grouped, class weights, G only",0.761 ± 0.006,300,45
+P1 + age and sex covariates,0.811 ± 0.009,300,45
+P2 + session (recording) as unit,0.773 ± 0.008,820,120
+P3 + SMOTE-Tomek instead of class weights,0.772 ± 0.009,820,120
+P4 + 10-fold,0.774 ± 0.007,820,120
+P5 + all sessions at 18-36 mo (no video-quality filter),0.780 ± 0.003,823,121
+P6 + all visits 6-36 mo,0.852 ± 0.004,1675,125
+P7 same as P6 but folds NOT grouped by child (leaky),0.864 ± 0.002,1675,125

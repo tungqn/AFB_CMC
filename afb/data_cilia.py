@@ -8,6 +8,11 @@ Channels / modalities
     (pupil diameter is NOT used: it is missing from 8 of the 25 experiment files,
      so its availability would be confounded with the experiment/session.)
     events : fix, sac, blink, lost  (indicator of the eye-movement event class per bin)
+
+Tracked-only variant (AFB_TRACKED_ONLY=1, reviewer check N3): samples the tracker marked as
+lost ("-") are dropped before binning, so they become gaps that are masked like any other
+missing data; the event shares (fix, sac, blink) are then computed among tracked samples
+only, and the `lost` channel is removed. No input then depends on how much tracking was lost.
 """
 from __future__ import annotations
 
@@ -18,7 +23,8 @@ import numpy as np
 import pandas as pd
 
 FS = 30.0
-CHANNELS = ["gx", "gy", "fix", "sac", "blink", "lost"]
+TRACKED_ONLY = os.environ.get("AFB_TRACKED_ONLY", "0") == "1"
+CHANNELS = ["gx", "gy", "fix", "sac", "blink"] + ([] if TRACKED_ONLY else ["lost"])
 MODALITY = {"gx": "gaze", "gy": "gaze",
             "fix": "events", "sac": "events", "blink": "events", "lost": "events"}
 USECOLS = ["RecordingTime [ms]", "Trial", "Participant", "Category Right",
@@ -31,6 +37,10 @@ def _num(s):
 
 
 def _bin_trial(d: pd.DataFrame) -> np.ndarray:
+    if TRACKED_ONLY:
+        d = d[d["Category Right"].astype(str).values != "-"]
+        if len(d) < 2:
+            return np.empty((0, len(CHANNELS)))
     t = d["RecordingTime [ms]"].values
     b = ((t - t[0]) / (1000.0 / FS)).astype(int)
     cat = d["Category Right"].astype(str).values

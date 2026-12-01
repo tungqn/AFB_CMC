@@ -1,0 +1,13 @@
+task,step,recordings,child_visits,child_visits_pos,children,children_pos,frac,missing_mean
+A,all sessions at task ages,916,336,45.0,134.0,23.0,,
+A,with clinical label,823,301,45.0,120.0,23.0,,
+A,"+ readable, >=10 valid windows",820,300,45.0,120.0,23.0,,
+A,+ expert codes (G) available = analysed,820,300,45.0,120.0,23.0,,
+A,"excluded for tracking/windows, y_visit=0",2,702,,,,0.0028490028490028,0.1152209719514528
+A,"excluded for tracking/windows, y_visit=1",1,121,,,,0.0082644628099173,0.1265818350500219
+B,all sessions at task ages,470,252,34.0,252.0,34.0,,
+B,with clinical label,428,230,34.0,230.0,34.0,,
+B,"+ readable, >=10 valid windows",425,227,33.0,227.0,33.0,,
+B,+ expert codes (G) available = analysed,425,227,33.0,227.0,33.0,,
+B,"excluded for tracking/windows, y_36=0",2,361,,,,0.0055401662049861,0.1272447515787505
+B,"excluded for tracking/windows, y_36=1",1,67,,,,0.0149253731343283,0.1216254222211811
