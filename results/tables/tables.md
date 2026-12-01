@@ -222,4 +222,4 @@ Source: results/reviewer/permutation.csv
 | dataset | observed_AUC_1rep | n_perm | null_mean | null_q95 | null_max | p_perm |
 |---|---|---|---|---|---|---|
 | cilia | 0.9037 | 200 | 0.5056 | 0.6786 | 0.7877 | 0.005 |
-| asdfeat_taskA | 0.6021 | 50 | 0.5078 | 0.6066 | 0.6816 | 0.1176 |
+| asdfeat_taskA | 0.6021 | 200 | 0.504 | 0.6107 | 0.6816 | 0.0846 |
