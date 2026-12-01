@@ -403,8 +403,15 @@ def do_perm(n_perm=200):
             continue
         D = load(path)
         obs = _perm_auc(path, None)
-        ys = [_perm_labels(D, 7000 + i) for i in range(n)]
-        null = np.asarray(Parallel(n_jobs=n_jobs, verbose=0)(delayed(_perm_auc)(path, yp) for yp in ys))
+        # run in chunks and checkpoint, so an interrupted run resumes where it stopped
+        part = os.path.join(OUT, f"perm_null_{ds}_partial.npy")
+        done = list(np.load(part)) if os.path.exists(part) else []
+        for start in range(len(done), n, 20):
+            ys = [_perm_labels(D, 7000 + i) for i in range(start, min(start + 20, n))]
+            done += Parallel(n_jobs=n_jobs, verbose=0)(delayed(_perm_auc)(path, yp) for yp in ys)
+            np.save(part, np.asarray(done))
+            print(f"  [{ds}] {len(done)}/{n} permutations", flush=True)
+        null = np.asarray(done[:n])
         p = (1 + (null >= obs).sum()) / (1 + len(null))
         rows.append(dict(dataset=ds, observed_AUC_1rep=obs, n_perm=len(null), null_mean=null.mean(),
                          null_q95=np.quantile(null, 0.95), null_max=null.max(), p_perm=p))
