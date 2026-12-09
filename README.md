@@ -71,6 +71,7 @@ python scripts/reviewer_analyses.py tracked
 python scripts/reviewer_analyses.py perm asdfeat_taskA 200   # 200 label permutations for Task A
 # Primary comparisons (Table 8): fold-averaged AUC, paired child-level cluster bootstrap
 python scripts/primary_comparisons.py
+python scripts/significance_levels.py      # Table 8 at 0.01 (pre-specified) and 0.005 (Bonferroni over 10)
 # Every manuscript table, regenerated from the result files
 python scripts/make_tables.py                  # results/tables/*.csv and results/tables/tables.md
 python scripts/check_numbers.py paper/manuscript_CMC_final.md # lists 3-decimal numbers not found in results/
@@ -83,6 +84,8 @@ Long jobs (`perm`, `fixedspec`) run fastest with `OMP_NUM_THREADS=1 OPENBLAS_NUM
 
 Results are written to `results/<dataset>/` (`summary.csv`, per-fold metrics, out-of-fold
 predictions, paired tests).
+
+A map from every manuscript table, figure and section to its result file is in [`results/README.md`](results/README.md).
 
 ## Main results (pooled out-of-fold AUC, 95% bootstrap CI)
 
