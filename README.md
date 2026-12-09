@@ -1,6 +1,10 @@
-# AFB (Atypical Facial Behaviour) — an open baseline pipeline and reproducible benchmark for ASD screening from facial, head and gaze behaviour
+# AFB (Atypical Facial Behaviour) — a reproducible benchmark for autism screening from facial, head-movement and gaze behaviour
 
-Code for the revised manuscript *"How Far Do Temporal Facial, Head and Gaze Behaviour Descriptors Go in Autism Screening? A Reproducible Benchmark on Two Public Datasets"*. AFB (Atypical Facial Behaviour) was earlier called "AFB-Net"; it is a feature-and-linear-model pipeline, not a neural network.
+Code and results for the manuscript
+
+> Nguyen Trong Tung, Do Nang Toan. *Evaluating Temporal Facial, Head-Movement and Gaze Behaviour Descriptors for Autism Screening in Children: A Reproducible Benchmark on Two Public Datasets.* Submitted to *Computers, Materials & Continua*.
+
+AFB is an open, linear baseline pipeline (window descriptors + normative deviation scores + logistic regression), not a neural network; it was earlier called "AFB-Net". The final manuscript text is in [`paper/manuscript_CMC_final.md`](paper/manuscript_CMC_final.md) and the supplementary material in [`paper/supplementary_CMC_final.md`](paper/supplementary_CMC_final.md).
 
 Every number reported in the manuscript is produced by the scripts in this repository on the two
 public datasets below. Nothing is hand-entered.
@@ -43,7 +47,7 @@ python scripts/run_experiments.py --dataset cilia --cache data/cilia_windows_v2.
 python scripts/extract_asdfeat.py --root /path/asdfeat --out data
 python scripts/run_experiments.py --dataset asdfeat_taskA --cache data/asdfeat_taskA.pkl --repeats 5
 python scripts/run_experiments.py --dataset asdfeat_taskB --cache data/asdfeat_taskB.pkl --repeats 5
-# exploratory social-gaze channel (Section 6.5)
+# exploratory social-gaze channel (Supplementary Section S3)
 AFB_SOCIAL=1 python scripts/extract_asdfeat.py --root /path/asdfeat --out data_social
 python scripts/run_experiments.py --dataset asdfeat_taskA_social --cache data_social/asdfeat_taskA.pkl --repeats 5 \
     --only "AFB (fusion),AFB (social),Abl: Raw+Delta+MSE"
@@ -69,9 +73,10 @@ python scripts/reviewer_analyses.py perm asdfeat_taskA 200   # 200 label permuta
 python scripts/primary_comparisons.py
 # Every manuscript table, regenerated from the result files
 python scripts/make_tables.py                  # results/tables/*.csv and results/tables/tables.md
-python scripts/check_numbers.py manuscript.txt # lists 3-decimal numbers not found in results/
-# Manuscript text (Markdown, citations numbered in order of first use, Vancouver style)
-python paper/assemble.py   # drafting sources; the submitted text is the edited manuscript
+python scripts/check_numbers.py paper/manuscript_CMC_final.md # lists 3-decimal numbers not found in results/
+# Manuscript figures (Figures 1-3, PDF/SVG/PNG at 600 dpi)
+python scripts/make_fig_pipeline_auc.py        # Figure 1 (pipeline) and Figure 3 (pooled AUC, read from results/tables)
+python scripts/make_fig_compared_models.py figures   # Figure 2 (overview of the compared models)
 ```
 
 Long jobs (`perm`, `fixedspec`) run fastest with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1`.
@@ -95,3 +100,21 @@ boys only 0.866 (all samples) and 0.849 (tracked samples only).
 
 Full tables: `figures/table_*.csv`; paired tests: `results/*/paired_tests.csv`.
 The exploratory social-gaze channel is enabled with `AFB_SOCIAL=1` when running `extract_asdfeat.py`.
+
+## Manuscript figures and tables
+
+| Manuscript | File | Produced by |
+|---|---|---|
+| Figure 1 | `figures/fig_pipeline.*` | `scripts/make_fig_pipeline_auc.py` |
+| Figure 2 | `figures/fig_compared_models.*` | `scripts/make_fig_compared_models.py` |
+| Figure 3 | `figures/fig_pooled_auc.*` | `scripts/make_fig_pipeline_auc.py` |
+| Tables 3-9, S1, S2 | `results/tables/*.csv`, `results/tables/tables.md` | `scripts/make_tables.py` |
+| Table 8 (primary comparisons) | `results/reviewer/primary_comparisons.csv` | `scripts/primary_comparisons.py` |
+
+The primary comparisons are judged at the level fixed before the experiments (0.05/5 = 0.01, `ALPHA` in
+`scripts/primary_comparisons.py`); the manuscript also reports which of the ten comparisons hold at the
+stricter Bonferroni level 0.05/10 = 0.005.
+
+## Citation
+
+If you use this code, please cite the manuscript above and the two datasets (Liaqat et al., ASD-FEAT, doi:10.5281/zenodo.22261227; Cilia et al., 2022, doi:10.6084/m9.figshare.20113592).

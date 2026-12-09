@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Circle
 
 plt.rcParams.update({
-    "font.family": "DejaVu Sans", "font.size": 7, "svg.fonttype": "none",
+    "font.family": ["Arial", "Liberation Sans", "DejaVu Sans"], "font.size": 7, "svg.fonttype": "none",
     "pdf.fonttype": 42, "ps.fonttype": 42,
 })
 
@@ -69,7 +69,7 @@ txt(W / 2, M + BAR_H / 2, "All models: identical subject-grouped, stratified 5-f
     size=6.2, ha="center", linespacing=1.25)
 
 # ---------------------------------------------------------------- (a) AFB
-panel(xL, y1, PW, ROW1_H, "afb", "(a) AFB (main model)", "logistic regression")
+panel(xL, y1, PW, ROW1_H, "afb", "A  AFB (main model)", "logistic regression")
 ya = y1 + ROW1_H - 0.62
 txt(xL + 0.12, ya, "Input: window descriptors (Raw + Delta + MSE)\n+ normative deviation scores, per modality",
     size=6.5, va="top")
@@ -99,7 +99,7 @@ txt(xL + 0.12, y1 + 0.14, "Class-balanced L2 logistic regression; C chosen by\ns
     size=5.9, va="bottom", color="#4a5568")
 
 # ---------------------------------------------------------------- (b) Ablations
-panel(xR, y1, PW, ROW1_H, "abl", "(b) Ablations", "logistic regression")
+panel(xR, y1, PW, ROW1_H, "abl", "B  Ablations", "logistic regression")
 cols = ["Raw", "Delta", "MSE", "Dev.", "Cross-\nfit", "Age\nnorm"]
 rows = [("Full AFB (reference)", [1, 1, 1, 1, 1, 1], True),
         ("Raw only", [1, 0, 0, 0, 0, 0], False),
@@ -129,7 +129,7 @@ txt(xR + 0.12, y1 + 0.08, "\u25cf included   \u25cb not included   Dev., normati
     size=5.8, va="bottom", color="#4a5568")
 
 # ---------------------------------------------------------------- (c) Baselines
-panel(xL, y2, PW, ROW2_H, "base", "(c) Non-linear baselines", "same features as descriptor branch")
+panel(xL, y2, PW, ROW2_H, "base", "C  Non-linear baselines", "same features as descriptor branch")
 iy = y2 + ROW2_H - 0.75
 box(xL + 0.2, iy - 0.2, PW - 0.4, 0.4, fc="#fffaf0", ec=C["base"], r=0.05)
 txt(xL + PW / 2, iy, "Descriptor-branch features: Raw + Delta + MSE\n(no deviation scores)", size=6.5, ha="center")
@@ -151,7 +151,7 @@ txt(xL + 0.12, y2 + 0.13, "Class imbalance: balanced weights (RF, SVM); MLP has 
     size=5.8, va="bottom", color="#4a5568")
 
 # ---------------------------------------------------------------- (d) Reference models
-panel(xR, y2, PW, ROW2_H, "ref", "(d) Reference models", "logistic regression")
+panel(xR, y2, PW, ROW2_H, "ref", "D  Reference models", "logistic regression")
 hy = y2 + ROW2_H - 0.6
 cE, cF = xR + PW - 0.72, xR + PW - 0.28
 txt(cE, hy, "Eye-\ntracking", size=5.8, ha="center", linespacing=0.9)
