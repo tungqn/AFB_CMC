@@ -1,10 +1,12 @@
 Evaluating Temporal Facial, Head-Movement and Gaze Behaviour Descriptors for Autism Screening in Children: A Reproducible Benchmark on Two Public Datasets
 
-Nguyen Trong Tung^1^ and Do Nang Toan^2,\*^
+Nguyen Trong Tung^1^, Do Nang Toan^2,\*^ and Dang Vinh^3^
 
 ^1^Ho Chi Minh City Open University, Ho Chi Minh City, 700000, Vietnam
 
-^2^Institute of Information Technology, Vietnam Academy of Science and Technology, Hanoi, 100000, Vietnam
+^2^Institute of Information Technology, Vietnam Academy of Science and Technology, Hanoi, 10072, Vietnam
+
+^3^Vietnam - Korea University of Information and Communication Technology, The University of Danang, 550000, Viet Nam
 
 \*Corresponding Author: Do Nang Toan. Email: dntoan@ioit.ac.vn
 
@@ -112,7 +114,7 @@ Tracking-based exclusion is rare and similar across groups (Table 4), so it is u
 
 ## Behavioural Channels
 
-A recording i is a multichannel time series X~i~ ∈ ℝ^T~i~×C^. Channels are grouped into modalities: head, gaze and face for ASD-FEAT, and gaze and events for the eye-tracking data. In ASD-FEAT, frames in which the face tracker fails (OpenFace success = 0 or confidence < 0.5) are set to missing.
+A recording i is a multichannel time series X~i~ ∈ ℝ^Ti×C^. Channels are grouped into modalities: head, gaze and face for ASD-FEAT, and gaze and events for the eye-tracking data. In ASD-FEAT, frames in which the face tracker fails (OpenFace success = 0 or confidence < 0.5) are set to missing.
 
 For ASD-FEAT we derive 29 channels at 15 Hz from the released 30 Hz features:
 
@@ -355,7 +357,7 @@ Temporal descriptors of eye-tracking behaviour separate autistic from typically 
 
 **Funding Statement:** The authors received no specific funding for this study.
 
-**Author Contributions:** The authors confirm contribution to the paper as follows: study conception and design: Nguyen Trong Tung, Do Nang Toan; analysis and interpretation of results: Nguyen Trong Tung; draft manuscript preparation: Nguyen Trong Tung; supervision and critical revision of the manuscript: Do Nang Toan. Data collection is not applicable (public data). All authors reviewed the results and approved the final version of the manuscript.
+**Author Contributions:** The authors confirm contribution to the paper as follows: study conception and design: Nguyen Trong Tung, Do Nang Toan; analysis and interpretation of results: Nguyen Trong Tung, Dang Vinh; draft manuscript preparation: Nguyen Trong Tung; language editing and proofreading of the manuscript: Dang Vinh; supervision and critical revision of the manuscript: Do Nang Toan. Data collection is not applicable (public data). All authors reviewed the results and approved the final version of the manuscript.
 
 **Availability of Data and Materials:** The data supporting the findings of this study are openly available. ASD-FEAT is available from Zenodo at https://doi.org/10.5281/zenodo.22261227 under its research-use terms, and the eye-tracking dataset from Figshare at https://doi.org/10.6084/m9.figshare.20113592 under CC BY 4.0. All code to reproduce the features, experiments, tables and figures, with pinned package versions, is available at https://github.com/tungqn/AFB_CMC; every table can be regenerated from the stored result files with scripts/make_tables.py.
 

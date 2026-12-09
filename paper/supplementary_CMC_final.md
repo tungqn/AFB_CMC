@@ -2,7 +2,7 @@ Supplementary Materials
 
 Evaluating Temporal Facial, Head-Movement and Gaze Behaviour Descriptors for Autism Screening in Children: A Reproducible Benchmark on Two Public Datasets
 
-Nguyen Trong Tung and Do Nang Toan
+Nguyen Trong Tung, Do Nang Toan and Dang Vinh
 
 # S1 Full Results on the Eye-Tracking Dataset {.unnumbered}
 

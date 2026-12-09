@@ -2,7 +2,7 @@
 
 Code and results for the manuscript
 
-> Nguyen Trong Tung, Do Nang Toan. *Evaluating Temporal Facial, Head-Movement and Gaze Behaviour Descriptors for Autism Screening in Children: A Reproducible Benchmark on Two Public Datasets.* Submitted to *Computers, Materials & Continua*.
+> Nguyen Trong Tung, Do Nang Toan, Dang Vinh. *Evaluating Temporal Facial, Head-Movement and Gaze Behaviour Descriptors for Autism Screening in Children: A Reproducible Benchmark on Two Public Datasets.* Submitted to *Computers, Materials & Continua*.
 
 AFB is an open, linear baseline pipeline (window descriptors + normative deviation scores + logistic regression), not a neural network; it was earlier called "AFB-Net". The final manuscript text is in [`paper/manuscript_CMC_final.md`](paper/manuscript_CMC_final.md) and the supplementary material in [`paper/supplementary_CMC_final.md`](paper/supplementary_CMC_final.md).
 
