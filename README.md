@@ -105,11 +105,16 @@ A map from every manuscript table, figure and section to its result file is in [
 
 † Task A CIs resample children (cluster bootstrap, `results/additional/asdfeat_taskA_cluster_ci.csv`).
 Eye-tracking checks (fold-averaged AUC, paired child-level bootstrap, `results/additional/primary_comparisons.csv`):
-@@CHK@@ With tracking loss removed from every input AFB is unchanged (pooled 0.886);
+AFB 0.878 vs age + sex 0.667 (Holm-adjusted P = 0.041), vs data quality 0.769 (0.0498, borderline), vs the sex rule 0.710
+(0.082, not significant). With tracking loss removed from every input AFB is unchanged (pooled 0.886);
 boys only 0.866 (all samples) and 0.849 (tracked samples only).
 
 Full tables: `figures/table_*.csv`; paired tests: `results/*/paired_tests.csv`.
 The exploratory social-gaze channel is enabled with `AFB_SOCIAL=1` when running `extract_asdfeat.py`.
+
+Effect of the splitting unit (random forest on 4-s windows, `results/leakage/leakage_table.csv`): AUC 0.608 when folds are
+split by child, 0.878 when split by window, and still 0.837 when split by window with diagnoses permuted between children.
+Deep-learning baselines (`results/deep/summary.csv`): pooled AUC 0.772 (1D-CNN) and 0.835 (GRU).
 
 ## Manuscript figures and tables
 

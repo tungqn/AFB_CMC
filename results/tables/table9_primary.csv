@@ -1,11 +1,11 @@
-Dataset,Comparison,Fold-averaged AUC,ΔAUC [95% CI],P
-Eye-tracking,AFB vs age + sex,0.878 vs 0.667,"+0.211 [0.066, 0.349]",0.005
-Eye-tracking,AFB vs descriptor branch,0.878 vs 0.887,"−0.010 [−0.034, 0.016]",0.445
-Eye-tracking,AFB vs sex rule,0.878 vs 0.710,"+0.167 [0.037, 0.293]",0.011
-Eye-tracking,AFB vs data quality,0.878 vs 0.769,"+0.109 [0.029, 0.195]",0.006
-Task A,AFB vs age + sex,0.620 vs 0.594,"+0.026 [−0.153, 0.142]",0.956
-Task A,AFB vs descriptor branch,0.620 vs 0.619,"+0.000 [−0.008, 0.015]",0.820
-Task A,AFB vs expert codes,0.620 vs 0.769,"−0.150 [−0.230, −0.052]",0.002
-Task B,AFB vs age + sex,0.425 vs 0.548,"−0.123 [−0.240, −0.007]",0.041
-Task B,AFB vs descriptor branch,0.425 vs 0.429,"−0.004 [−0.015, 0.007]",0.488
-Task B,AFB vs expert codes,0.425 vs 0.571,"−0.146 [−0.272, −0.017]",0.025
+Dataset,Comparison,Fold-averaged AUC,ΔAUC [95% CI],P,Holm P
+Eye-tracking,AFB vs age + sex,0.878 vs 0.667,"+0.211 [0.067, 0.350]",0.005,0.041
+Eye-tracking,AFB vs descriptor branch,0.878 vs 0.887,"−0.010 [−0.035, 0.015]",0.435,1.000
+Eye-tracking,AFB vs sex rule,0.878 vs 0.710,"+0.167 [0.037, 0.292]",0.012,0.082
+Eye-tracking,AFB vs data quality,0.878 vs 0.769,"+0.109 [0.029, 0.194]",0.006,0.0498
+Task A,AFB vs age + sex,0.620 vs 0.594,"+0.026 [−0.152, 0.141]",0.945,1.000
+Task A,AFB vs descriptor branch,0.620 vs 0.619,"+0.000 [−0.008, 0.016]",0.809,1.000
+Task A,AFB vs expert codes,0.620 vs 0.769,"−0.150 [−0.229, −0.051]",0.003,0.031
+Task B,AFB vs age + sex,0.425 vs 0.548,"−0.123 [−0.242, −0.004]",0.043,0.215
+Task B,AFB vs descriptor branch,0.425 vs 0.429,"−0.004 [−0.015, 0.007]",0.482,1.000
+Task B,AFB vs expert codes,0.425 vs 0.571,"−0.146 [−0.275, −0.017]",0.028,0.168
