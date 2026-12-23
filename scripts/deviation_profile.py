@@ -33,7 +33,7 @@ def main(path, tag):
                 r[f"{m}_T2_exceed"] = F[j, 6 * k + 5]
             rows.append(r)
     P = pd.DataFrame(rows).groupby("unit").mean()
-    P.to_csv(f"results/reviewer/deviation_{tag}.csv")
+    P.to_csv(f"results/additional/deviation_{tag}.csv")
     print(P.groupby("y").agg(["mean", "median"]).T.round(3).to_string())
     from sklearn.metrics import roc_auc_score
     for c in P.columns[1:]:

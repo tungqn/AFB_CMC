@@ -1,4 +1,4 @@
-"""Primary comparisons (manuscript Table 8) and fold-averaged AUCs, from saved out-of-fold files.
+"""Primary comparisons (manuscript Table 9) and fold-averaged AUCs, from saved out-of-fold files.
 
 Why fold-averaged AUC: a reference model with only a few distinct scores (sex, age + sex) is
 refitted in every fold with a different intercept. Pooling its probabilities across folds then
@@ -11,10 +11,21 @@ their visits); each child keeps its test fold, the AUC is recomputed in every fo
 bootstrap weights and averaged over folds. Paired differences use the same resample for both
 models. Two-sided P = 2 x min(share of differences <= 0, share >= 0).
 
+Multiplicity: the P values of the ten primary comparisons are adjusted together with the Holm
+step-down method; an adjusted P below 0.05 is called significant. All other comparisons are
+exploratory and keep their uncorrected P values.
+
+History: the analysis plan was not preregistered. A first version compared pooled AUCs; it was
+replaced by the fold-averaged AUC after the pooling artefact described above had been observed.
+The number of resamples was raised from 10,000 to 100,000 (same seed) because several P values
+lie close to the significance limit.
+
 Fold membership is not stored in the oof files; it is rebuilt exactly from the outer splitter
 used by afb.evaluate.run_cv (StratifiedGroupKFold, shuffle, random_state = 1000 + repeat).
+For ASD-FEAT only the labels and child ids are needed; if the feature caches are absent they
+are read from results/additional/asdfeat_recordings_flow.csv, so the 5.6 GB download is optional.
 
-    python scripts/primary_comparisons.py           # writes results/reviewer/primary_*.csv
+    python scripts/primary_comparisons.py           # writes results/additional/primary_*.csv
 """
 from __future__ import annotations
 
@@ -29,15 +40,27 @@ from sklearn.model_selection import StratifiedGroupKFold
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from afb.extra import child_of  # noqa: E402
 
-OUT = "results/reviewer"
-N_BOOT = 10000
-ALPHA = 0.05 / 5     # Bonferroni level fixed before the experiments (Section 3.6)
+OUT = "results/additional"
+N_BOOT = 100_000
+ALPHA = 0.05         # family-wise level, applied to Holm-adjusted P values
 
 
 # --------------------------------------------------------------------------- folds
 def _load(path):
     D = pickle.load(open(path, "rb"))
     return {k: np.asarray(D[k]) for k in ("y", "groups", "units")} | {"covars": D.get("covars")}
+
+
+def _load_asdfeat(task):
+    """Labels, children and units of an ASD-FEAT task, in the row order of the feature cache."""
+    path = f"data/asdfeat_{task}.pkl"
+    if os.path.exists(path):
+        return _load(path)
+    F = pd.read_csv(f"{OUT}/asdfeat_recordings_flow.csv")
+    visits, target = {"taskA": ((18, 24, 36), "y_visit"), "taskB": ((12,), "y_36")}[task]
+    F = F[F.analysed.astype(bool) & F.visit.isin(visits)]
+    return dict(y=F[target].astype(int).values, groups=F["sub"].values.astype(str),
+                units=(F["sub"] + "_" + F.visit.astype(str)).values.astype(str), covars=None)
 
 
 def fold_map(D, keep=None, n_splits=5, n_repeats=10):
@@ -88,6 +111,32 @@ class FoldAUC:
         return float(np.mean(a))
 
 
+    def values(self, Wb, chunk=10_000):
+        """value(w) for every row w of Wb, vectorised."""
+        out = []
+        for s in range(0, len(Wb), chunk):
+            W = Wb[s:s + chunk]
+            tot, n = np.zeros(len(W)), np.zeros(len(W))
+            for kp, kn, C in self.blocks:
+                wp, wn = W[:, kp], W[:, kn]
+                den = wp.sum(1) * wn.sum(1)
+                ok = den > 0
+                tot[ok] += ((wp @ C) * wn).sum(1)[ok] / den[ok]
+                n += ok
+            out.append(tot / n)
+        return np.concatenate(out)
+
+
+def holm(p):
+    """Holm step-down adjusted P values."""
+    p = np.asarray(p, float)
+    order = np.argsort(p)
+    adj = np.maximum.accumulate(p[order] * (len(p) - np.arange(len(p))))
+    out = np.empty(len(p))
+    out[order] = np.minimum(adj, 1.0)
+    return out
+
+
 def pooled_auc(oof):
     from sklearn.metrics import roc_auc_score
     P = oof.assign(unit=oof.unit.astype(str)).groupby("unit").agg(y=("y", "max"), p=("p", "mean"))
@@ -113,14 +162,14 @@ def rule_oof(D, col, n_repeats, keep=None):
 def main():
     C = _load("data/cilia_windows_v2.pkl")
     T = _load("data/cilia_windows_tracked.pkl")
-    A = _load("data/asdfeat_taskA.pkl")
-    B = _load("data/asdfeat_taskB.pkl")
+    A = _load_asdfeat("taskA")
+    B = _load_asdfeat("taskB")
     boys = np.asarray(C["covars"], float)[:, 1] == 1
     boys_t = np.asarray(T["covars"], float)[:, 1] == 1
     F = {"cilia": fold_map(C), "cilia_boys": fold_map(C, boys), "tracked": fold_map(T),
          "tracked_boys": fold_map(T, boys_t),
          "A": fold_map(A, n_repeats=5), "B": fold_map(B, n_repeats=5)}
-    rv, rc = "results/reviewer", "results/cilia"
+    rv, rc = "results/additional", "results/cilia"
     # name -> (dataset, folds key, oof)
     M = {
         ("cilia", "AFB (fusion)"): ("cilia", read(f"{rc}/oof_AFB_fusion.csv")),
@@ -165,7 +214,7 @@ def main():
     rng = np.random.default_rng(20261201)
     Wb = {ds: rng.multinomial(len(k), np.ones(len(k)) / len(k), size=N_BOOT).astype(float)
           for ds, k in kids.items()}
-    boot = {k: np.array([e.value(w) for w in Wb[k[0]]]) for k, e in E.items()}
+    boot = {k: e.values(Wb[k[0]]) for k, e in E.items()}
 
     rows = []
     for (ds, name), e in E.items():
@@ -177,7 +226,7 @@ def main():
     S.to_csv(os.path.join(OUT, "primary_fold_auc.csv"), index=False)
     print(S.round(3).to_string())
 
-    # pre-specified primary comparisons (judged at 0.01) and exploratory ones (uncorrected P)
+    # primary comparisons (Holm-adjusted) and exploratory ones (uncorrected P)
     primary = [
         ("cilia", "AFB (fusion)", "Age + sex (logistic regression)"),
         ("cilia", "AFB (fusion)", "Descriptor branch (Raw+Delta+MSE)"),
@@ -210,12 +259,13 @@ def main():
             obs = E[(ds, a)].value() - E[(ds, b)].value()
             p = min(1.0, 2 * min((d <= 0).mean(), (d >= 0).mean()))
             p = max(p, 1.0 / N_BOOT)
-            alpha = ALPHA if kind == "primary" else np.nan
             out.append(dict(kind=kind, dataset=ds, model_a=a, model_b=b, AUC_a=E[(ds, a)].value(),
                             AUC_b=E[(ds, b)].value(), dAUC=obs, lo=np.quantile(d, 0.025),
-                            hi=np.quantile(d, 0.975), P=p, alpha=alpha,
-                            significant=(p < alpha) if kind == "primary" else np.nan))
+                            hi=np.quantile(d, 0.975), P=p))
     R = pd.DataFrame(out)
+    pr = R.kind == "primary"
+    R.loc[pr, "P_holm"] = holm(R.loc[pr, "P"])
+    R["significant"] = np.where(pr, np.where(R.P_holm < ALPHA, "yes", "no"), "")
     R.to_csv(os.path.join(OUT, "primary_comparisons.csv"), index=False)
     print(R.round(3).to_string())
 

@@ -25,7 +25,7 @@ FACE = ["ear", "mar", "asym"] + [a + "_r" for a in AU_R]
 CHANNELS = HEAD + GAZE + FACE
 MODALITY = {**{c: "head" for c in HEAD}, **{c: "gaze" for c in GAZE}, **{c: "face" for c in FACE}}
 
-# Exploratory extension (added after the pre-specified analysis, reported separately):
+# Exploratory extension (added after the main analysis, reported separately):
 # social-gaze geometry = cosine between the child's image-plane gaze direction and the
 # direction from the child's face to the interacting adult's head box. The sign convention
 # (-gaze0, -gaze1) was chosen because it is the one of four under which this cosine

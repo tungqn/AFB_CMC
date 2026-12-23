@@ -9,7 +9,7 @@ Channels / modalities
      so its availability would be confounded with the experiment/session.)
     events : fix, sac, blink, lost  (indicator of the eye-movement event class per bin)
 
-Tracked-only variant (AFB_TRACKED_ONLY=1, reviewer check N3): samples the tracker marked as
+Tracked-only variant (AFB_TRACKED_ONLY=1): samples the tracker marked as
 lost ("-") are dropped before binning, so they become gaps that are masked like any other
 missing data; the event shares (fix, sac, blink) are then computed among tracked samples
 only, and the `lost` channel is removed. No input then depends on how much tracking was lost.

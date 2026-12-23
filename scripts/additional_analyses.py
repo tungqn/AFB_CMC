@@ -1,14 +1,14 @@
-"""Additional analyses requested in peer review (CMC revision).
+"""Reference models, confound checks, calibration and permutation tests (outputs in results/additional/).
 
-    python scripts/reviewer_analyses.py cilia      # sex / age / data-quality checks, boys-only, w/o 'lost'
-    python scripts/reviewer_analyses.py asdfeat    # flow counts, participants, tracked-fraction reference
-    python scripts/reviewer_analyses.py cluster    # child-level bootstrap CIs and paired tests for Task A
-    python scripts/reviewer_analyses.py fixedspec  # sensitivity at 80% specificity (training-fold threshold)
-    python scripts/reviewer_analyses.py calib      # PR-AUC, Brier, calibration of pooled OOF probabilities
-    python scripts/reviewer_analyses.py perm       # label-permutation test of the full pipeline
-    python scripts/reviewer_analyses.py protocol   # ASD-FEAT expert-code model under the original paper's protocol
+    python scripts/additional_analyses.py cilia      # sex / age / data-quality checks, boys-only, w/o 'lost'
+    python scripts/additional_analyses.py asdfeat    # flow counts, participants, tracked-fraction reference
+    python scripts/additional_analyses.py cluster    # child-level bootstrap CIs and paired tests for Task A
+    python scripts/additional_analyses.py fixedspec  # sensitivity at 80% specificity (training-fold threshold)
+    python scripts/additional_analyses.py calib      # PR-AUC, Brier, calibration of pooled OOF probabilities
+    python scripts/additional_analyses.py perm       # label-permutation test of the full pipeline
+    python scripts/additional_analyses.py protocol   # ASD-FEAT expert-code model under the original paper's protocol
 
-All outputs go to results/reviewer/.  Requires the caches made by extract_*.py and
+All outputs go to results/additional/.  Requires the caches made by extract_*.py and
 data/cilia_quality.csv made by scripts/cilia_quality.py.
 """
 from __future__ import annotations
@@ -28,7 +28,7 @@ from afb.extra import (BalancedMLP, calibration, cluster_boot_auc, cluster_paire
                        run_cv_fixed_spec)
 from afb.model import Config  # noqa: E402
 
-OUT = "results/reviewer"
+OUT = "results/additional"
 os.makedirs(OUT, exist_ok=True)
 ASDFEAT_ROOT = os.environ.get("ASDFEAT_ROOT", "/home/user/data/asdfeat")
 
@@ -334,7 +334,7 @@ def do_calib():
     print(T.to_string())
 
 
-# --------------------------------------------------------------------------- tracked samples only (N3)
+# --------------------------------------------------------------------------- tracked samples only
 def do_tracked(R=10):
     """Eye-tracking models with tracking loss removed from every input: lost samples dropped
     before binning, event shares among tracked samples, no `lost` channel

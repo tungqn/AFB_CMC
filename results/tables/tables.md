@@ -7,7 +7,7 @@ Source: data/cilia_windows_v2.pkl, data/cilia_quality.csv
 | TD | 30 | 13 (43%) | 8.0 ± 2.9 (3.7–12.9) | 7.7 ± 3.4 | 8 | 2.8% ± 2.4% | 8.1 ± 4.4 |
 
 ## table4_asdfeat_flow
-Source: results/reviewer/asdfeat_flow.csv
+Source: results/additional/asdfeat_flow.csv
 
 | task | step | recordings | child_visits | child_visits_pos | children | children_pos | frac | missing_mean |
 |---|---|---|---|---|---|---|---|---|
@@ -25,7 +25,7 @@ Source: results/reviewer/asdfeat_flow.csv
 | B | excluded for tracking/windows, y_36=1 | 1 | 67 | nan | nan | nan | 0.0149253731343283 | 0.1216254222211811 |
 
 ## table5_eyetracking
-Source: results/cilia/summary.csv, results/reviewer/cilia_summary.csv, results/cilia_refs/summary.csv
+Source: results/cilia/summary.csv, results/additional/cilia_summary.csv, results/cilia_refs/summary.csv
 
 | Model | AUC | Bal. acc. | Sens. | Spec. | MCC | Pooled AUC [95% CI] |
 |---|---|---|---|---|---|---|
@@ -51,7 +51,7 @@ Source: results/cilia/summary.csv, results/reviewer/cilia_summary.csv, results/c
 | Reference: experiment identity | 0.633 ± 0.168 | 0.571 ± 0.128 | 0.671 ± 0.189 | 0.470 ± 0.153 | 0.148 ± 0.268 | 0.636 [0.481, 0.781] |
 
 ## table6_taskA
-Source: results/asdfeat_taskA/summary.csv, results/reviewer/asdfeat_taskA_summary.csv, results/reviewer/asdfeat_taskA_cluster_ci.csv
+Source: results/asdfeat_taskA/summary.csv, results/additional/asdfeat_taskA_summary.csv, results/additional/asdfeat_taskA_cluster_ci.csv
 
 | Model | AUC | Bal. acc. | Sens. | Spec. | MCC | Pooled AUC [95% CI] |
 |---|---|---|---|---|---|---|
@@ -73,7 +73,7 @@ Source: results/asdfeat_taskA/summary.csv, results/reviewer/asdfeat_taskA_summar
 | MLP (balanced) | 0.605 ± 0.107 | 0.511 ± 0.040 | 0.102 ± 0.083 | 0.921 ± 0.036 | 0.032 ± 0.119 | 0.610 [0.522, 0.698] |
 
 ## table7_taskB
-Source: results/asdfeat_taskB/summary.csv, results/reviewer/asdfeat_taskB_summary.csv
+Source: results/asdfeat_taskB/summary.csv, results/additional/asdfeat_taskB_summary.csv
 
 | Model | AUC | Bal. acc. | Sens. | Spec. | MCC | Pooled AUC [95% CI] |
 |---|---|---|---|---|---|---|
@@ -94,7 +94,7 @@ Source: results/asdfeat_taskB/summary.csv, results/reviewer/asdfeat_taskB_summar
 | MLP (balanced) | 0.430 ± 0.093 | 0.464 ± 0.048 | 0.050 ± 0.080 | 0.878 ± 0.046 | −0.076 ± 0.103 | 0.410 [0.316, 0.507] |
 
 ## table8_primary
-Source: results/reviewer/primary_comparisons.csv
+Source: results/additional/primary_comparisons.csv
 
 | Dataset | Comparison | Fold-averaged AUC | ΔAUC [95% CI] | P |
 |---|---|---|---|---|
@@ -110,7 +110,7 @@ Source: results/reviewer/primary_comparisons.csv
 | Task B | AFB vs expert codes | 0.425 vs 0.571 | −0.146 [−0.272, −0.017] | 0.025 |
 
 ## table8b_tracked_only
-Source: results/reviewer/primary_fold_auc.csv
+Source: results/additional/primary_fold_auc.csv
 
 | Model | Children | Fold-averaged AUC [95% CI] | Pooled AUC |
 |---|---|---|---|
@@ -128,7 +128,7 @@ Source: results/reviewer/primary_fold_auc.csv
 | Data quality only, boys | 36 | 0.693 [0.522, 0.853] | 0.689 |
 
 ## table9_protocol
-Source: results/reviewer/asdfeat_protocol_reproduction.csv
+Source: results/additional/asdfeat_protocol_reproduction.csv
 
 | Step | AUC (mean ± SD over repeats) | Units | ASD units |
 |---|---|---|---|
@@ -142,7 +142,7 @@ Source: results/reviewer/asdfeat_protocol_reproduction.csv
 | P7 same as P6 but folds NOT grouped by child (leaky) | 0.864 ± 0.002 | 1675 | 125 |
 
 ## table10_coefficients
-Source: results/reviewer/explain_cilia.csv
+Source: results/additional/explain_cilia.csv
 
 | Feature | Mean coefficient | Top-10 share | Sign consistency |
 |---|---|---|---|
@@ -158,7 +158,7 @@ Source: results/reviewer/explain_cilia.csv
 | sac.q75 (window mean) | −0.299 ± 0.308 | 0.28 | 1.00 |
 
 ## fixed_specificity
-Source: results/reviewer/fixed_spec80.csv
+Source: results/additional/fixed_spec80.csv
 
 | dataset | Model | Sens | Sens_sd | Spec | Spec_sd | BalAcc |
 |---|---|---|---|---|---|---|
@@ -171,7 +171,7 @@ Source: results/reviewer/fixed_spec80.csv
 | asdfeat_taskA | Ref: expert-coded behaviours (G) | 0.556 | 0.149 | 0.8 | 0.064 | 0.678 |
 
 ## calibration
-Source: results/reviewer/calibration.csv
+Source: results/additional/calibration.csv
 
 | dataset | Model | PR_AUC | prevalence | Brier | cal_intercept | cal_slope |
 |---|---|---|---|---|---|---|
@@ -217,7 +217,7 @@ Source: results/reviewer/calibration.csv
 | asdfeat_taskB | Ref: expert-coded behaviours (G) | 0.19 | 0.145 | 0.238 | -1.733 | 0.58 |
 
 ## permutation
-Source: results/reviewer/permutation.csv
+Source: results/additional/permutation.csv
 
 | dataset | observed_AUC_1rep | n_perm | null_mean | null_q95 | null_max | p_perm |
 |---|---|---|---|---|---|---|
