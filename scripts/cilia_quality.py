@@ -1,4 +1,4 @@
-"""Recording-quality descriptors for the Cilia et al. eye-tracking data (reviewer check M2).
+"""Recording-quality descriptors for the Cilia et al. eye-tracking data (data-quality reference model).
 
 Per participant x experiment file: native sampling rate (median inter-sample interval),
 recorded duration, fraction of samples with tracking loss ("-"), number of loss

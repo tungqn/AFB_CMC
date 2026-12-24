@@ -1,4 +1,4 @@
-"""Additional evaluation tools added in response to peer review.
+"""Additional evaluation tools.
 
 * run_cv_fixed_spec : repeated subject-grouped CV that, in every outer fold, also
   chooses an operating threshold on *training data only* (inner cross-validated

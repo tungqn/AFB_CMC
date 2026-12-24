@@ -7,7 +7,7 @@ Source: data/cilia_windows_v2.pkl, data/cilia_quality.csv
 | TD | 30 | 13 (43%) | 8.0 ± 2.9 (3.7–12.9) | 7.7 ± 3.4 | 8 | 2.8% ± 2.4% | 8.1 ± 4.4 |
 
 ## table4_asdfeat_flow
-Source: results/reviewer/asdfeat_flow.csv
+Source: results/additional/asdfeat_flow.csv
 
 | task | step | recordings | child_visits | child_visits_pos | children | children_pos | frac | missing_mean |
 |---|---|---|---|---|---|---|---|---|
@@ -25,7 +25,7 @@ Source: results/reviewer/asdfeat_flow.csv
 | B | excluded for tracking/windows, y_36=1 | 1 | 67 | nan | nan | nan | 0.0149253731343283 | 0.1216254222211811 |
 
 ## table5_eyetracking
-Source: results/cilia/summary.csv, results/reviewer/cilia_summary.csv, results/cilia_refs/summary.csv
+Source: results/cilia/summary.csv, results/additional/cilia_summary.csv, results/cilia_refs/summary.csv, results/deep/summary.csv
 
 | Model | AUC | Bal. acc. | Sens. | Spec. | MCC | Pooled AUC [95% CI] |
 |---|---|---|---|---|---|---|
@@ -49,9 +49,25 @@ Source: results/cilia/summary.csv, results/reviewer/cilia_summary.csv, results/c
 | MLP (balanced) | 0.851 ± 0.115 | 0.758 ± 0.104 | 0.663 ± 0.199 | 0.853 ± 0.137 | 0.545 ± 0.204 | 0.870 [0.774, 0.951] |
 | Reference: age + sex | 0.667 ± 0.148 | 0.704 ± 0.131 | 0.842 ± 0.149 | 0.567 ± 0.221 | 0.428 ± 0.266 | 0.636 [0.487, 0.792] |
 | Reference: experiment identity | 0.633 ± 0.168 | 0.571 ± 0.128 | 0.671 ± 0.189 | 0.470 ± 0.153 | 0.148 ± 0.268 | 0.636 [0.481, 0.781] |
+| 1D-CNN | 0.775 ± 0.137 | 0.700 ± 0.115 | 0.613 ± 0.207 | 0.787 ± 0.162 | 0.426 ± 0.234 | 0.772 [0.638, 0.892] |
+| GRU | 0.829 ± 0.099 | 0.721 ± 0.122 | 0.653 ± 0.190 | 0.790 ± 0.168 | 0.462 ± 0.247 | 0.835 [0.722, 0.933] |
 
-## table6_taskA
-Source: results/asdfeat_taskA/summary.csv, results/reviewer/asdfeat_taskA_summary.csv, results/reviewer/asdfeat_taskA_cluster_ci.csv
+## table6_leakage
+Source: results/leakage/leakage_table.csv
+
+| Scored unit | Folds split by | Classifier | AUC [95% CI] | Accuracy | Permuted labels: AUC, mean [2.5th, 97.5th percentile] |
+|---|---|---|---|---|---|
+| Recording | child | Logistic regression | 0.782 [0.701, 0.856] | 0.712 | 0.499 [0.372, 0.627] |
+| Recording | recording | Logistic regression | 0.886 [0.837, 0.925] | 0.800 | 0.677 [0.602, 0.759] |
+| 4-s window | child | Logistic regression | 0.605 [0.534, 0.679] | 0.612 | 0.503 [0.402, 0.594] |
+| 4-s window | window | Logistic regression | 0.720 [0.656, 0.778] | 0.682 | 0.629 [0.577, 0.687] |
+| Recording | child | Random forest | 0.776 [0.684, 0.857] | 0.728 | 0.490 [0.367, 0.616] |
+| Recording | recording | Random forest | 0.886 [0.834, 0.928] | 0.819 | 0.758 [0.696, 0.811] |
+| 4-s window | child | Random forest | 0.608 [0.533, 0.684] | 0.691 | 0.507 [0.418, 0.598] |
+| 4-s window | window | Random forest | 0.878 [0.831, 0.915] | 0.826 | 0.837 [0.822, 0.853] |
+
+## table7_taskA
+Source: results/asdfeat_taskA/summary.csv, results/additional/asdfeat_taskA_summary.csv, results/additional/asdfeat_taskA_cluster_ci.csv
 
 | Model | AUC | Bal. acc. | Sens. | Spec. | MCC | Pooled AUC [95% CI] |
 |---|---|---|---|---|---|---|
@@ -72,8 +88,8 @@ Source: results/asdfeat_taskA/summary.csv, results/reviewer/asdfeat_taskA_summar
 | Reference: tracking quality | 0.483 ± 0.090 | 0.473 ± 0.074 | 0.411 ± 0.181 | 0.536 ± 0.122 | −0.039 ± 0.111 | 0.444 [0.356, 0.533] |
 | MLP (balanced) | 0.605 ± 0.107 | 0.511 ± 0.040 | 0.102 ± 0.083 | 0.921 ± 0.036 | 0.032 ± 0.119 | 0.610 [0.522, 0.698] |
 
-## table7_taskB
-Source: results/asdfeat_taskB/summary.csv, results/reviewer/asdfeat_taskB_summary.csv
+## table8_taskB
+Source: results/asdfeat_taskB/summary.csv, results/additional/asdfeat_taskB_summary.csv
 
 | Model | AUC | Bal. acc. | Sens. | Spec. | MCC | Pooled AUC [95% CI] |
 |---|---|---|---|---|---|---|
@@ -93,42 +109,42 @@ Source: results/asdfeat_taskB/summary.csv, results/reviewer/asdfeat_taskB_summar
 | Reference: tracking quality | 0.604 ± 0.090 | 0.571 ± 0.095 | 0.554 ± 0.180 | 0.589 ± 0.066 | 0.100 ± 0.133 | 0.590 [0.487, 0.695] |
 | MLP (balanced) | 0.430 ± 0.093 | 0.464 ± 0.048 | 0.050 ± 0.080 | 0.878 ± 0.046 | −0.076 ± 0.103 | 0.410 [0.316, 0.507] |
 
-## table8_primary
-Source: results/reviewer/primary_comparisons.csv
+## table9_primary
+Source: results/additional/primary_comparisons.csv
 
-| Dataset | Comparison | Fold-averaged AUC | ΔAUC [95% CI] | P |
-|---|---|---|---|---|
-| Eye-tracking | AFB vs age + sex | 0.878 vs 0.667 | +0.211 [0.066, 0.349] | 0.005 |
-| Eye-tracking | AFB vs descriptor branch | 0.878 vs 0.887 | −0.010 [−0.034, 0.016] | 0.445 |
-| Eye-tracking | AFB vs sex rule | 0.878 vs 0.710 | +0.167 [0.037, 0.293] | 0.011 |
-| Eye-tracking | AFB vs data quality | 0.878 vs 0.769 | +0.109 [0.029, 0.195] | 0.006 |
-| Task A | AFB vs age + sex | 0.620 vs 0.594 | +0.026 [−0.153, 0.142] | 0.956 |
-| Task A | AFB vs descriptor branch | 0.620 vs 0.619 | +0.000 [−0.008, 0.015] | 0.820 |
-| Task A | AFB vs expert codes | 0.620 vs 0.769 | −0.150 [−0.230, −0.052] | 0.002 |
-| Task B | AFB vs age + sex | 0.425 vs 0.548 | −0.123 [−0.240, −0.007] | 0.041 |
-| Task B | AFB vs descriptor branch | 0.425 vs 0.429 | −0.004 [−0.015, 0.007] | 0.488 |
-| Task B | AFB vs expert codes | 0.425 vs 0.571 | −0.146 [−0.272, −0.017] | 0.025 |
+| Dataset | Comparison | Fold-averaged AUC | ΔAUC [95% CI] | P | Holm P |
+|---|---|---|---|---|---|
+| Eye-tracking | AFB vs age + sex | 0.878 vs 0.667 | +0.211 [0.067, 0.350] | 0.005 | 0.041 |
+| Eye-tracking | AFB vs descriptor branch | 0.878 vs 0.887 | −0.010 [−0.035, 0.015] | 0.435 | 1.000 |
+| Eye-tracking | AFB vs sex rule | 0.878 vs 0.710 | +0.167 [0.037, 0.292] | 0.012 | 0.082 |
+| Eye-tracking | AFB vs data quality | 0.878 vs 0.769 | +0.109 [0.029, 0.194] | 0.006 | 0.0498 |
+| Task A | AFB vs age + sex | 0.620 vs 0.594 | +0.026 [−0.152, 0.141] | 0.945 | 1.000 |
+| Task A | AFB vs descriptor branch | 0.620 vs 0.619 | +0.000 [−0.008, 0.016] | 0.809 | 1.000 |
+| Task A | AFB vs expert codes | 0.620 vs 0.769 | −0.150 [−0.229, −0.051] | 0.003 | 0.031 |
+| Task B | AFB vs age + sex | 0.425 vs 0.548 | −0.123 [−0.242, −0.004] | 0.043 | 0.215 |
+| Task B | AFB vs descriptor branch | 0.425 vs 0.429 | −0.004 [−0.015, 0.007] | 0.482 | 1.000 |
+| Task B | AFB vs expert codes | 0.425 vs 0.571 | −0.146 [−0.275, −0.017] | 0.028 | 0.168 |
 
-## table8b_tracked_only
-Source: results/reviewer/primary_fold_auc.csv
+## tracked_only
+Source: results/additional/primary_fold_auc.csv
 
 | Model | Children | Fold-averaged AUC [95% CI] | Pooled AUC |
 |---|---|---|---|
-| AFB (fusion) | 57 | 0.878 [0.795, 0.945] | 0.886 |
-| AFB (fusion), tracked samples only | 57 | 0.892 [0.817, 0.954] | 0.886 |
-| AFB (events), tracked samples only | 57 | 0.901 [0.829, 0.961] | 0.905 |
-| AFB (gaze), tracked samples only | 57 | 0.731 [0.612, 0.842] | 0.738 |
-| Raw statistics, tracked samples only | 57 | 0.923 [0.855, 0.976] | 0.917 |
-| Descriptor branch, tracked samples only | 57 | 0.900 [0.824, 0.961] | 0.901 |
-| Data quality only | 57 | 0.769 [0.653, 0.878] | 0.758 |
-| Sex rule (boys scored 1) | 57 | 0.710 [0.613, 0.806] | 0.709 |
-| AFB (fusion), boys | 36 | 0.852 [0.731, 0.954] | 0.866 |
-| AFB (fusion), boys, tracked samples only | 36 | 0.844 [0.719, 0.956] | 0.849 |
-| Raw statistics, boys, tracked samples only | 36 | 0.912 [0.806, 1.000] | 0.900 |
-| Data quality only, boys | 36 | 0.693 [0.522, 0.853] | 0.689 |
+| AFB (fusion) | 57 | 0.878 [0.794, 0.945] | 0.886 |
+| AFB (fusion), tracked samples only | 57 | 0.892 [0.816, 0.954] | 0.886 |
+| AFB (events), tracked samples only | 57 | 0.901 [0.826, 0.961] | 0.905 |
+| AFB (gaze), tracked samples only | 57 | 0.731 [0.612, 0.841] | 0.738 |
+| Raw statistics, tracked samples only | 57 | 0.923 [0.854, 0.976] | 0.917 |
+| Descriptor branch, tracked samples only | 57 | 0.900 [0.824, 0.960] | 0.901 |
+| Data quality only | 57 | 0.769 [0.653, 0.876] | 0.758 |
+| Sex rule (boys scored 1) | 57 | 0.710 [0.612, 0.806] | 0.709 |
+| AFB (fusion), boys | 36 | 0.852 [0.731, 0.953] | 0.866 |
+| AFB (fusion), boys, tracked samples only | 36 | 0.844 [0.721, 0.956] | 0.849 |
+| Raw statistics, boys, tracked samples only | 36 | 0.912 [0.807, 1.000] | 0.900 |
+| Data quality only, boys | 36 | 0.693 [0.523, 0.850] | 0.689 |
 
-## table9_protocol
-Source: results/reviewer/asdfeat_protocol_reproduction.csv
+## table10_protocol
+Source: results/additional/asdfeat_protocol_reproduction.csv
 
 | Step | AUC (mean ± SD over repeats) | Units | ASD units |
 |---|---|---|---|
@@ -141,8 +157,8 @@ Source: results/reviewer/asdfeat_protocol_reproduction.csv
 | P6 + all visits 6-36 mo | 0.852 ± 0.004 | 1675 | 125 |
 | P7 same as P6 but folds NOT grouped by child (leaky) | 0.864 ± 0.002 | 1675 | 125 |
 
-## table10_coefficients
-Source: results/reviewer/explain_cilia.csv
+## tableS2_coefficients
+Source: results/additional/explain_cilia.csv
 
 | Feature | Mean coefficient | Top-10 share | Sign consistency |
 |---|---|---|---|
@@ -158,7 +174,7 @@ Source: results/reviewer/explain_cilia.csv
 | sac.q75 (window mean) | −0.299 ± 0.308 | 0.28 | 1.00 |
 
 ## fixed_specificity
-Source: results/reviewer/fixed_spec80.csv
+Source: results/additional/fixed_spec80.csv
 
 | dataset | Model | Sens | Sens_sd | Spec | Spec_sd | BalAcc |
 |---|---|---|---|---|---|---|
@@ -171,7 +187,7 @@ Source: results/reviewer/fixed_spec80.csv
 | asdfeat_taskA | Ref: expert-coded behaviours (G) | 0.556 | 0.149 | 0.8 | 0.064 | 0.678 |
 
 ## calibration
-Source: results/reviewer/calibration.csv
+Source: results/additional/calibration.csv
 
 | dataset | Model | PR_AUC | prevalence | Brier | cal_intercept | cal_slope |
 |---|---|---|---|---|---|---|
@@ -217,7 +233,7 @@ Source: results/reviewer/calibration.csv
 | asdfeat_taskB | Ref: expert-coded behaviours (G) | 0.19 | 0.145 | 0.238 | -1.733 | 0.58 |
 
 ## permutation
-Source: results/reviewer/permutation.csv
+Source: results/additional/permutation.csv
 
 | dataset | observed_AUC_1rep | n_perm | null_mean | null_q95 | null_max | p_perm |
 |---|---|---|---|---|---|---|

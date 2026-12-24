@@ -1,5 +1,7 @@
 """Regenerate every manuscript table from the saved result files (nothing is typed by hand).
 
+File names follow the table numbers of the manuscript.
+
     python scripts/make_tables.py        # writes results/tables/table_*.csv and results/tables/tables.md
 
 Each table's source files are listed in its caption line in tables.md.
@@ -13,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 OUT = "results/tables"
-RV = "results/reviewer"
+RV = "results/additional"
 
 
 def f3(x):
@@ -22,6 +24,10 @@ def f3(x):
 
 def ci(a, lo, hi):
     return f"{f3(a)} [{f3(lo)}, {f3(hi)}]"
+
+
+def pval(p, digits=3):
+    return "< 0.001" if p < 0.001 else f"{p:.{digits}f}"
 
 
 def pm(m, s):
@@ -88,7 +94,7 @@ def results_table(parts, cluster=None):
     return T, ", ".join(parts + ([cluster] if cluster else []))
 
 
-# --------------------------------------------------------------------------- Table 8 and tracked-only table
+# --------------------------------------------------------------------------- Table 9 and tracked-only table
 def table8():
     R = pd.read_csv(f"{RV}/primary_comparisons.csv")
     R = R[R.kind == "primary"]
@@ -100,7 +106,7 @@ def table8():
                       "Comparison": [f"AFB vs {short[b]}" for b in R.model_b],
                       "Fold-averaged AUC": [f"{f3(a)} vs {f3(b)}" for a, b in zip(R.AUC_a, R.AUC_b)],
                       "ΔAUC [95% CI]": [("+" if d > 0 else "") + ci(d, l, h) for d, l, h in zip(R.dAUC, R.lo, R.hi)],
-                      "P": ["< 0.001" if p < 0.001 else f"{p:.3f}" for p in R.P]})
+                      "P": [pval(p) for p in R.P], "Holm P": [pval(p, 4 if 0.0485 < p < 0.0515 else 3) for p in R.P_holm]})
     return T, f"{RV}/primary_comparisons.csv"
 
 
@@ -116,6 +122,16 @@ def table_tracked():
                       "Fold-averaged AUC [95% CI]": [ci(a, b, c) for a, b, c in zip(F.fold_AUC, F.lo, F.hi)],
                       "Pooled AUC": [f3(a) for a in F.pooled_AUC]})
     return T, f"{RV}/primary_fold_auc.csv"
+
+
+def table_leakage():
+    T, d = pd.read_csv("results/leakage/leakage_table.csv"), "results/leakage/leakage_table.csv"
+    unit = {"recording": "Recording", "window": "4-s window"}
+    return pd.DataFrame({"Scored unit": [unit[s] for s in T.scored], "Folds split by": T.split,
+                         "Classifier": T.model.str.capitalize(), "AUC [95% CI]": [ci(a, b, c) for a, b, c in zip(T.AUC, T.lo, T.hi)],
+                         "Accuracy": [f3(a) for a in T.Acc],
+                         "Permuted labels: AUC, mean [2.5th, 97.5th percentile]":
+                             [ci(a, b, c) for a, b, c in zip(T.null_mean, T.null_lo, T.null_hi)]}), d
 
 
 def table9():
@@ -146,14 +162,15 @@ def main():
         "table3_eyetracking": table3_cilia(),
         "table4_asdfeat_flow": (pd.read_csv(f"{RV}/asdfeat_flow.csv"), f"{RV}/asdfeat_flow.csv"),
         "table5_eyetracking": results_table(["results/cilia/summary.csv", f"{RV}/cilia_summary.csv",
-                                             "results/cilia_refs/summary.csv"]),
-        "table6_taskA": results_table(["results/asdfeat_taskA/summary.csv", f"{RV}/asdfeat_taskA_summary.csv"],
+                                             "results/cilia_refs/summary.csv", "results/deep/summary.csv"]),
+        "table6_leakage": table_leakage(),
+        "table7_taskA": results_table(["results/asdfeat_taskA/summary.csv", f"{RV}/asdfeat_taskA_summary.csv"],
                                       cluster=f"{RV}/asdfeat_taskA_cluster_ci.csv"),
-        "table7_taskB": results_table(["results/asdfeat_taskB/summary.csv", f"{RV}/asdfeat_taskB_summary.csv"]),
-        "table8_primary": table8(),
-        "table8b_tracked_only": table_tracked(),
-        "table9_protocol": table9(),
-        "table10_coefficients": table10(),
+        "table8_taskB": results_table(["results/asdfeat_taskB/summary.csv", f"{RV}/asdfeat_taskB_summary.csv"]),
+        "table9_primary": table8(),
+        "tracked_only": table_tracked(),
+        "table10_protocol": table9(),
+        "tableS2_coefficients": table10(),
         "fixed_specificity": (pd.read_csv(f"{RV}/fixed_spec80.csv").round(3), f"{RV}/fixed_spec80.csv"),
         "calibration": (pd.read_csv(f"{RV}/calibration.csv").round(3), f"{RV}/calibration.csv"),
         "permutation": (pd.read_csv(f"{RV}/permutation.csv").round(4), f"{RV}/permutation.csv"),

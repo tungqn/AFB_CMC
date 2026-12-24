@@ -53,8 +53,8 @@ def main(path, tag, R=5):
     T = pd.DataFrame(dict(feature=nm, coef_mean=C.mean(0), coef_sd=C.std(0), top10_share=top.mean(0),
                           sign_consistency=np.abs(np.sign(C).mean(0))))
     T = T.reindex(T.coef_mean.abs().sort_values(ascending=False).index)
-    os.makedirs("results/reviewer", exist_ok=True)
-    T.to_csv(f"results/reviewer/explain_{tag}.csv", index=False)
+    os.makedirs("results/additional", exist_ok=True)
+    T.to_csv(f"results/additional/explain_{tag}.csv", index=False)
     print(T.head(15).to_string())
     # modality share of |coef|
     T["block"] = [f.split(".")[0] if not f.startswith("anomaly") else "anomaly" for f in T.feature]

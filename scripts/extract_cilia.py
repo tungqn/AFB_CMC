@@ -1,6 +1,9 @@
 """Build the window-descriptor cache for the Cilia et al. eye-tracking dataset.
 
-    python scripts/extract_cilia.py --root "<path>/Eye-Tracking Dataset" --out data/cilia_windows.pkl
+    python scripts/extract_cilia.py --root "<path>/Eye-Tracking Dataset" --out data/cilia_windows_v2.pkl
+
+Add --save-series data/cilia_series.pkl to also store the time series of exactly the same windows
+(120 steps x 6 channels, short gaps interpolated, remaining gaps NaN) for scripts/deep_baselines.py.
 """
 import argparse
 import os
@@ -22,7 +25,9 @@ SCALES = (1, 2, 3)
 
 def _one(r):
     X = interpolate_gaps(r["X"], max_gap=6)          # bridge gaps up to 0.2 s
-    return window_descriptors(X, WIN, STEP, SCALES, max_missing=0.5)
+    S = [X[t:t + WIN] for t in range(0, len(X) - WIN + 1, STEP)]
+    S = [w for w in S if not (np.isnan(w).mean(0) > 0.5).any()]     # same rule as window_descriptors
+    return window_descriptors(X, WIN, STEP, SCALES, max_missing=0.5), np.asarray(S, dtype=np.float32)
 
 
 def main():
@@ -30,9 +35,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--save-series", default=None)
     a = ap.parse_args()
     recs = list(data_cilia.load(a.root))
-    Ws = Parallel(n_jobs=-1)(delayed(_one)(r) for r in recs)
+    Ws, Ss = zip(*Parallel(n_jobs=-1)(delayed(_one)(r) for r in recs))
     keep = [i for i, w in enumerate(Ws) if w is not None and len(w) >= 3]
     D = dict(W=[Ws[i] for i in keep], y=[recs[i]["label"] for i in keep],
              groups=[recs[i]["subject"] for i in keep], units=[recs[i]["unit"] for i in keep],
@@ -49,6 +55,11 @@ def main():
     D["ref_features"] = {"Ref: experiment identity (confound check)": onehot}
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     pickle.dump(D, open(a.out, "wb"))
+    if a.save_series:
+        assert all(len(Ws[i]) == len(Ss[i]) for i in keep)
+        pickle.dump(dict(X=[Ss[i] for i in keep], channels=data_cilia.CHANNELS,
+                         **{k: D[k] for k in ("y", "groups", "units", "rec_ids")}),
+                    open(a.save_series, "wb"))
     print(f"kept {len(keep)}/{len(recs)} recordings; windows: "
           f"{np.percentile([len(w) for w in D['W']], [0, 50, 100])}")
 
