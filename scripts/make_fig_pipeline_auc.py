@@ -7,7 +7,7 @@ Figure 3: pooled out-of-fold AUC with 95% CI by model and task, read from
 
 Usage:  python scripts/make_fig_pipeline_auc.py [outdir]     (default: figures/)
 Writes fig_pipeline.{pdf,svg,png} and fig_pooled_auc.{pdf,svg,png}; PNG and
-RGB TIFF at 600 dpi. Figures are drawn at their printed size (6.3 in wide) with text of 8 pt or more,
+RGB TIFF at 900 dpi. Figures are drawn at their printed size (6.3 in wide) with text of 8 pt or more,
 so insert them in Word at 100% (16 cm wide).
 """
 import logging
@@ -28,25 +28,26 @@ OUT.mkdir(parents=True, exist_ok=True)
 logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # missing Arial is fine
 plt.rcParams.update({"font.family": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"], "font.size": 8,
                      "svg.fonttype": "none", "pdf.fonttype": 42, "ps.fonttype": 42})
-INK, QUIET, EDGE, ACCENT = "#1a202c", "#4a5568", "#4a5568", "#2b6cb0"
+DPI = 900                                                # CMC minimum for line art
+INK, QUIET, EDGE, ACCENT = "black", "black", "#4a5568", "#2b6cb0"   # CMC asks for black labels
 
 
 def save(fig, name):
     small = [t.get_text() for t in fig.findobj(plt.Text) if t.get_text().strip() and t.get_fontsize() < 8]
     assert not small, f"text below 8 pt: {small}"
     for ext in ("pdf", "svg", "png"):
-        fig.savefig(OUT / f"{name}.{ext}", dpi=600)
+        fig.savefig(OUT / f"{name}.{ext}", dpi=DPI)
     with Image.open(OUT / f"{name}.png") as im:
-        im.convert("RGB").save(OUT / f"{name}.tif", dpi=(600, 600), compression="tiff_lzw")
+        im.convert("RGB").save(OUT / f"{name}.tif", dpi=(DPI, DPI), compression="tiff_lzw")
     plt.close(fig)
     print("wrote", OUT / f"{name}.png")
 
 
 # ------------------------------------------------------------------ Figure 1: pipeline
 def pipeline():
-    W, H = 6.3, 3.75                                     # inches, printed size
+    W, H = 6.3, 3.45                                     # inches, printed size
     fig = plt.figure(figsize=(W, H))
-    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 760); ax.set_ylim(450, 0); ax.axis("off")
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 760); ax.set_ylim(416, 4); ax.axis("off")
 
     def box(x, y, w, h, title, lines, main=False):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=8",
@@ -66,7 +67,7 @@ def pipeline():
     box(14, 20, 182, 96, "Behavioural channels",
         ["head pose, gaze, face", "(ASD-FEAT) or gaze and", "eye-movement events"])
     box(232, 20, 180, 96, "Sliding windows",
-        ["4–6 s windows, 50% overlap", "missing frames masked,", "short gaps interpolated"])
+        ["4–6 s, 50% overlap", "missing frames masked,", "short gaps interpolated"])
     box(448, 20, 298, 96, "Window descriptors",
         ["Raw: mean, SD, quartiles", "Delta: |Δx| mean, 90th pct., SD of Δx", "MSE: SampEn at scales 1–3"])
     box(176, 170, 240, 96, "Descriptor branch",
